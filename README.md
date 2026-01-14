@@ -29,9 +29,9 @@ Technisch:
   - Player (snowboarder)
   - Obstacle
   - Game
-- Gebruik variabelen, functies en datatypes op beginnersniveau.
+- Gebruik variabelen, functies en datatypes .
 - Gebruik een duidelijke gameloop.
-- Houd de code simpel en leesbaar (geschikt voor studenten).
+- Houd de code simpel en leesbaar.
 
 Structuur (voorbeeld):
 - main.js (gameloop, game state)
