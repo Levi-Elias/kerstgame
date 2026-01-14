@@ -1,0 +1,79 @@
+body {
+    background: linear-gradient(to bottom, #87CEEB, #FFFFFF);
+    margin: 0;
+    display: flex;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 20px;
+}
+
+.left-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#logo {
+    max-width: 250px;
+    margin-bottom: 20px;
+}
+
+.canvas-container {
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+canvas {
+    background: #FFFFFF;
+    border: 2px solid #000;
+    width: 500px;
+    height: 600px;
+}
+
+#gameOverAlert {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    color: red;
+    text-align: center;
+    font-weight: bold;
+}
+
+#restartBtn {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 10px 20px;
+    font-size: 20px;
+}
+
+#scoreboard {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.8);
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+#scoreboard h2 {
+    margin: 0 0 10px 0;
+    font-size: 24px;
+    color: #333;
+}
+
+#scores-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#scores-list li {
+    margin: 5px 0;
+    font-size: 18px;
+    color: #555;
+}

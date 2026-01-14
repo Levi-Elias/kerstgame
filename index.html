@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Death Slope</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="left-side">
+        <img id="logo" src="assets/img/logo.png" alt="Death Slope Logo">
+        <div id="scoreboard">
+            <h2>High Scores</h2>
+            <ol id="scores-list"></ol>
+        </div>
+    </div>
+    <div class="canvas-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="gameOverAlert" style="display:none;">Game Over!<br>Score: <span id="finalScore"></span></div>
+        <button id="restartBtn" style="display:none;">Restart</button>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
