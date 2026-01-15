@@ -1,10 +1,11 @@
 export class Player {
-    constructor(canvasWidth, canvasHeight) {
+    constructor(canvasWidth, canvasHeight, image) {
         this.x = canvasWidth / 2;
         this.y = canvasHeight - 50;
-        this.width = 20;
-        this.height = 20;
-        this.speed = 3; // Langzamer gemaakt van 5 naar 3
+        this.width = 40;
+        this.height = 40;
+        this.speed = 3;
+        this.image = image;
     }
 
     update(input, canvasWidth) {
@@ -15,7 +16,6 @@ export class Player {
     }
 
     draw(ctx) {
-        ctx.fillStyle = 'blue';
-        ctx.fillRect(this.x, this.y, this.width, this.height);
+        ctx.drawImage(this.image, this.x, this.y, this.width, this.height);
     }
 }
