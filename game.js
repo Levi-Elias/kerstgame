@@ -18,8 +18,6 @@ export class Game {
         this.gameSpeed = 2;
         this.lastTime = 0;
         this.gameOver = false;
-        this.restartBtn = document.getElementById('restartBtn');
-        this.restartBtn.addEventListener('click', () => location.reload());
         this.images = {
             tree: new Image(),
             snow: new Image(),
@@ -39,16 +37,78 @@ export class Game {
         this.powerups = [];
         this.shieldActive = false;
         this.shieldTime = 0;
-        this.highScores = this.loadHighScores();
+        this.highScores = [];
+        this.loadHighScores();
         this.updateScoreboard();
+        this.setupGameOverModal();
     }
 
-    loadHighScores() {
-        return JSON.parse(localStorage.getItem('highScores')) || [];
+    setupGameOverModal() {
+        const scoreForm = document.getElementById('scoreForm');
+        scoreForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            this.saveScore();
+        });
+    }
+
+    async loadHighScores() {
+        try {
+            const response = await fetch('get_scores.php');
+            const data = await response.json();
+            this.highScores = data || [];
+            this.updateScoreboard();
+        } catch (error) {
+            console.error('Error loading scores:', error);
+            this.highScores = [];
+        }
     }
 
     saveHighScores(scores) {
-        localStorage.setItem('highScores', JSON.stringify(scores));
+        // No longer needed with database, but keeping for compatibility
+    }
+
+    async saveScore() {
+        const playerName = document.getElementById('playerName').value.trim();
+        const saveMessage = document.getElementById('saveMessage');
+        
+        if (!playerName) {
+            saveMessage.textContent = 'Please enter your name!';
+            saveMessage.className = 'message error';
+            saveMessage.style.display = 'block';
+            return;
+        }
+
+        const formData = new FormData();
+        formData.append('name', playerName);
+        formData.append('score', Math.floor(this.score));
+
+        try {
+            const response = await fetch('save_score.php', {
+                method: 'POST',
+                body: formData
+            });
+
+            const data = await response.json();
+            
+            if (response.ok) {
+                saveMessage.textContent = '✓ Score saved successfully!';
+                saveMessage.className = 'message success';
+                saveMessage.style.display = 'block';
+                await this.loadHighScores();
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+            } else {
+                saveMessage.textContent = '✗ Error: ' + (data.error || 'Failed to save');
+                saveMessage.className = 'message error';
+                saveMessage.style.display = 'block';
+            }
+        } catch (error) {
+            console.error('Error saving score:', error);
+            saveMessage.textContent = '✗ Network error. Try again.';
+            saveMessage.className = 'message error';
+            saveMessage.style.display = 'block';
+        }
     }
 
     updateScoreboard() {
@@ -112,15 +172,10 @@ export class Game {
                     this.obstacles.splice(this.obstacles.indexOf(ob), 1);
                 } else {
                     this.gameOver = true;
-                    const name = prompt('Game Over! Enter your name for the high score:');
-                    if (name) {
-                        this.highScores.push({ name, score: this.score });
-                        this.saveHighScores(this.highScores);
-                        this.updateScoreboard();
-                    }
                     document.getElementById('finalScore').textContent = Math.floor(this.score);
-                    document.getElementById('gameOverAlert').style.display = 'block';
-                    this.restartBtn.style.display = 'block';
+                    document.getElementById('playerName').value = '';
+                    document.getElementById('saveMessage').style.display = 'none';
+                    document.getElementById('gameOverModal').style.display = 'flex';
                 }
             }
         }

@@ -56,3 +56,7 @@ Extra (optioneel):
 - Achtergrond met witte sneeuwkleur.
 - Console logs voor debugging.
 
+Feedback:
+
+Mitchell:
+de game is leuk om te spelen ziet er leuk uit, maar een werkende database zou top zijn.
